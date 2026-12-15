@@ -1,0 +1,53 @@
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f8f1;
+    color: #23412e;
+}
+nav {
+    background: #174d35;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+nav a { color: white; text-decoration: none; }
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: linear-gradient(120deg,#dcebd6,#a9cda6);
+}
+.hero h1 { font-size: 42px; }
+.hero p { font-size: 18px; }
+.btn, button {
+    background: #206341;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.upload-section {
+    text-align: center;
+    padding: 75px 20px;
+}
+input {
+    background: white;
+    padding: 18px;
+    border-radius: 8px;
+}
+.about {
+    background: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+footer {
+    background: #174d35;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
