@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | PlantCare AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>🌿 PlantCare AI</h1>
+    <nav><a href="/">Home</a> <a href="/dashboard">Dashboard</a></nav>
+</header>
+
+<main class="container">
+    <h2>PlantCare AI Dashboard</h2>
+    <p>Model evaluation metrics and recent prediction activity.</p>
+
+    <section class="upload-card">
+        <h3>Model Evaluation Metrics</h3>
+        {% if metrics %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                    {% for key in metrics[0].keys() %}
+                        <th>{{ key }}</th>
+                    {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in metrics %}
+                    <tr>
+                        {% for value in row.values() %}
+                            <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p>No evaluation metrics are currently available.</p>
+        {% endif %}
+    </section>
+
+    <section class="upload-card">
+        <h3>Recent Prediction History</h3>
+        {% if history %}
+            {% for item in history %}
+                <p><strong>{{ item.time }}</strong> — {{ item.result }}</p>
+            {% endfor %}
+        {% else %}
+            <p>No images have been analysed during this session yet.</p>
+        {% endif %}
+    </section>
+
+    <a href="/">Back to Home</a>
+</main>
+<footer>PlantCare AI</footer>
+</body>
+</html>
