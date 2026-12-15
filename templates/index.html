@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantCare AI | Plant Stress Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🌿 PlantCare AI</h1>
+        <nav><a href="/">Home</a> <a href="/dashboard">Dashboard</a></nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>AI-Based Plant Stress Detection</h2>
+            <p>Upload a plant image and let our AI model analyse its condition.</p>
+        </section>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <section class="upload-card">
+            <h2>Upload Plant Image</h2>
+            <p>Select a clear image of a plant leaf.</p>
+
+            <form action="/predict" method="POST" enctype="multipart/form-data">
+                <input type="file" name="plant_image" accept="image/*" required>
+                <button type="submit">Analyse Plant</button>
+            </form>
+        </section>
+
+        <section class="info">
+            <h2>What can PlantCare AI detect?</h2>
+            <div class="categories">
+                <div><h3>🌱 Healthy</h3><p>Plant images classified as healthy.</p></div>
+                <div><h3>🍃 Disease</h3><p>Possible disease-related stress.</p></div>
+                <div><h3>🐛 Pest</h3><p>Possible pest-related stress.</p></div>
+                <div><h3>🌿 Nutrient</h3><p>Possible nutrient-related stress.</p></div>
+            </div>
+        </section>
+
+        <p class="note">AI predictions are preliminary indicators and should be checked with proper plant inspection.</p>
+    </main>
+
+    <footer>PlantCare AI | Smart Plant Stress Detection</footer>
+</body>
+</html>
