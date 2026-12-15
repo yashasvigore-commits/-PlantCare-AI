@@ -1,0 +1,31 @@
+{
+    "model_name": "Fine-tuned MobileNetV2 with Weighted Loss",
+    "input_shape": [
+        224,
+        224,
+        3
+    ],
+    "input_value_range": [
+        -1.0,
+        1.0
+    ],
+    "output_categories": [
+        "Healthy",
+        "Disease",
+        "Pest",
+        "Nutrient"
+    ],
+    "output_activation": "sigmoid",
+    "decision_thresholds": {
+        "Healthy": 0.4,
+        "Disease": 0.5,
+        "Pest": 0.25,
+        "Nutrient": 0.25
+    },
+    "threshold_selection": "Selected using validation-set F1 scores",
+    "test_split": {
+        "test_size": 0.2,
+        "random_state": 42
+    },
+    "warning": "Nutrient has very few positive test examples. Its predictions require further validation."
+}
