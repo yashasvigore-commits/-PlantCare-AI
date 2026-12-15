@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result | PlantCare AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>🌿 PlantCare AI</h1>
+    <nav><a href="/">Home</a> <a href="/dashboard">Dashboard</a></nav>
+</header>
+
+<main class="container">
+    <h2>Plant Analysis Results</h2>
+    <p>Image analysed: {{ filename }}</p>
+
+    <section class="upload-card">
+        <h3>Detected Categories</h3>
+        {% if detected %}
+            <p>{{ detected | join(", ") }}</p>
+        {% else %}
+            <p>No category crossed its decision threshold.</p>
+        {% endif %}
+
+        <h3>Category Scores</h3>
+        {% for item in scores %}
+        <div class="score">
+            <p><strong>{{ item.name }}</strong> — {{ item.percent }}%</p>
+            <progress value="{{ item.percent }}" max="100"></progress>
+            <small>
+                {% if item.detected %}Threshold reached{% else %}Threshold not reached{% endif %}
+            </small>
+        </div>
+        {% endfor %}
+    </section>
+
+    <p class="note">These are AI-based category predictions, not a confirmed diagnosis of a specific disease or pest.</p>
+    <a href="/">Analyse Another Image</a>
+</main>
+<footer>PlantCare AI</footer>
+</body>
+</html>
